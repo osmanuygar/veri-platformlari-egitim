@@ -57,7 +57,7 @@ Bu, dashboard filtrelerinin SQL sorgusuna doğrudan enjekte edilmesini sağlar
 ```
 Dataset:    fact_sales (dim_customer ile join'li bir view üzerinden)
 Filter type: Regular
-Clause:     region = '{{ current_username() }}'
+Clause:     region = (SELECT region FROM bi.region_managers WHERE username = '{{ current_username() }}')
 Roles:      bölge_muduru
 ```
 

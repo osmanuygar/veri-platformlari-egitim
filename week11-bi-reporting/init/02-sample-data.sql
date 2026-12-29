@@ -1,5 +1,8 @@
--- Hafta 11 — örnek veri (2 yıl, ~6000 satış satırı)
+-- Hafta 11 — örnek veri (2 yıl, ~2200 satış satırı)
 SET search_path TO bi, public;
+
+-- Sabit seed: her kurulumda (ve her öğrencide) aynı veri üretilsin, rakamlar karşılaştırılabilsin.
+SELECT setseed(0.42);
 
 -- dim_date: 2024-2025 aralığı
 INSERT INTO dim_date (date_key, full_date, year, month, month_name, quarter, day_of_week, is_weekend)
