@@ -35,12 +35,14 @@ wait_for "PostgreSQL (veri kaynağı)" "docker exec week11_postgres pg_isready -
 wait_for "Metabase" "curl -fsS http://localhost:3001/api/health" 40
 wait_for "Superset"  "curl -fsS http://localhost:8098/health" 40
 
+info "Superset metadata şeması oluşturuluyor (db upgrade)…"
+docker exec week11_superset superset db upgrade >/dev/null 2>&1 || warn "superset db upgrade başarısız"
+
 info "Superset admin kullanıcısı oluşturuluyor…"
 docker exec week11_superset superset fab create-admin \
   --username admin --firstname Admin --lastname User \
   --email admin@example.com --password admin 2>/dev/null \
   && ok "Superset admin: admin/admin" || warn "Admin zaten var ya da oluşturulamadı"
-docker exec week11_superset superset db upgrade >/dev/null 2>&1 || true
 docker exec week11_superset superset init >/dev/null 2>&1 || true
 
 cat <<SUMMARY

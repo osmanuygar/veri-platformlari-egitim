@@ -54,10 +54,13 @@ akdeniz_muduru  → Akdeniz
 sonra **Settings → Row Level Security → + Rule** ile bir kural kurun:
 
 ```
-Clause: region = (SELECT region FROM bi.region_managers WHERE username = current_username())
+Tables: 3.2'de kaydettiğiniz dataset (region sütunu içeren)
+Clause: region = (SELECT region FROM bi.region_managers WHERE username = '{{ current_username() }}')
 ```
 
-(Ya da basitleştirilmiş: kullanıcı adını doğrudan bölgeyle eşleyen bir CASE ifadesi.)
+> `{{ current_username() }}` bir **Superset Jinja makrosudur**, Postgres fonksiyonu değil: Superset sorguyu
+> göndermeden önce bunu giriş yapan kullanıcının adıyla değiştirir. Tırnaklar şart, yoksa
+> Postgres `marmara_muduru` adında bir sütun arar.
 
 **Görev:** `marmara_muduru` olarak giriş yapıp aynı dashboard'u açın.
 
