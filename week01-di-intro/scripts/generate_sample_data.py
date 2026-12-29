@@ -34,7 +34,7 @@ def generate_customers_csv(n=1000):
     df.loc[random.sample(range(n), 50), 'phone'] = None
     df.loc[random.sample(range(n), 30), 'birth_date'] = None
 
-    output_path = '/app/data-samples/structured/customers.csv'
+    output_path = '/app/data-samples/structured/customers.z'
     df.to_csv(output_path, index=False)
     print(f"✅ Customers saved to {output_path}")
 
